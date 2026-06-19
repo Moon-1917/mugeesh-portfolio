@@ -146,7 +146,7 @@ function scrambleHero() {
   const el = document.getElementById("scramble");
   if (!el || reduceMotion) return;
 
-  const words = ["immersive", "animated", "useful", "magnetic"];
+  const words = ["intelligent", "data-driven", "practical", "scalable"];
   const glyphs = "abcdefghijklmnopqrstuvwxyz";
   let wordIndex = 0;
 

@@ -446,6 +446,7 @@ body.cursor-down #cursor-ring {
 }
 
 .pulse-line i {
+  flex: 0 0 auto;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -664,6 +665,76 @@ body.cursor-down #cursor-ring {
   line-height: 1.7;
 }
 
+.lab-link {
+  width: fit-content;
+  margin-top: 28px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--cyan);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.lab-link:hover {
+  color: var(--green);
+}
+
+.experience-list {
+  border-top: 1px solid var(--line);
+}
+
+.experience-item {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  gap: 28px;
+  align-items: center;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding-left 220ms ease, background 220ms ease;
+}
+
+.experience-item:hover {
+  padding-left: 14px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.experience-index,
+.experience-item p,
+.experience-status {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.experience-index,
+.experience-item p {
+  color: var(--soft);
+}
+
+.experience-item p {
+  margin: 0 0 8px;
+}
+
+.experience-item h3 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 2rem);
+}
+
+.experience-status {
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.experience-item.current .experience-status {
+  border-color: rgba(167, 255, 131, 0.35);
+  color: var(--green);
+  background: rgba(167, 255, 131, 0.06);
+}
+
 .meter {
   height: 5px;
   margin-top: 28px;
@@ -729,7 +800,7 @@ blockquote {
 }
 
 .orbit {
-  width: min(520px, 88vw);
+  width: min(560px, 88vw);
   aspect-ratio: 1;
   margin: 44px auto 0;
   position: relative;
@@ -744,15 +815,21 @@ blockquote {
 }
 
 .ring-a {
-  width: 56%;
-  height: 56%;
-  animation: rotate 16s linear infinite;
+  width: 44%;
+  height: 44%;
+  animation: rotate 14s linear infinite;
 }
 
 .ring-b {
-  width: 88%;
-  height: 88%;
-  animation: rotate 26s linear infinite reverse;
+  width: 70%;
+  height: 70%;
+  animation: rotate 20s linear infinite reverse;
+}
+
+.ring-c {
+  width: 96%;
+  height: 96%;
+  animation: rotate 30s linear infinite;
 }
 
 .ring span {
@@ -770,11 +847,15 @@ blockquote {
 }
 
 .ring-a span {
-  animation: rotateBack 16s linear infinite;
+  animation: rotateBack 14s linear infinite;
 }
 
 .ring-b span {
-  animation: rotate 26s linear infinite;
+  animation: rotate 20s linear infinite;
+}
+
+.ring-c span {
+  animation: rotateBack 30s linear infinite;
 }
 
 .orbit-core {
@@ -792,6 +873,10 @@ blockquote {
   font-weight: 900;
   font-size: 1.5rem;
   box-shadow: 0 0 70px rgba(255, 184, 77, 0.24);
+}
+
+.skill-grid {
+  display: none;
 }
 
 .contact {
@@ -901,6 +986,15 @@ footer {
     transition-duration: 1ms !important;
     scroll-behavior: auto !important;
   }
+
+  .loader {
+    display: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 @media (max-width: 980px) {
@@ -926,6 +1020,15 @@ footer {
 
   .lab-grid {
     grid-template-columns: 1fr;
+  }
+
+  .experience-item {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  .experience-status {
+    grid-column: 2;
+    justify-self: start;
   }
 }
 
@@ -1032,6 +1135,35 @@ footer {
 
   .stat-grid {
     grid-template-columns: 1fr;
+  }
+
+  .ring span {
+    padding: 6px 9px;
+    font-size: 0.58rem;
+  }
+
+  .orbit {
+    display: none;
+  }
+
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 34px;
+  }
+
+  .skill-grid span {
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--text);
   }
 
   footer {
